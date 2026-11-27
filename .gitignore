@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+mlruns/
+mlartifacts/
+data/raw/train.csv
+data/raw/later.csv
