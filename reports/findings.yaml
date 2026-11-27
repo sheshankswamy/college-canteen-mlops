@@ -38,9 +38,9 @@ data_issues:
     true_levels: null      # how many real categories there are after cleaning
 
 tracking:
-  experiment_name: null
-  best_run_id: null        # the MLflow run id of your v1 model
-  registered_model_name: null
+  experiment_name: "canteen-rush-mp095"
+  best_run_id: "d691f0555d704be49e8a63500cd19efc"        # the MLflow run id of your v1 model
+  registered_model_name: "canteen_rush_plates_sold"
   champion_version: null
 
 monitoring:
