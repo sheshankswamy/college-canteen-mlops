@@ -1,62 +1,53 @@
-# MP095 findings --- fill in every value, keep every key.
-# The marking tool reads this file. Write null only where the comment says so.
-# Use the exact column names and group values from your data files.
-
-group_id: "G258"          # your group id, e.g. "G042"
-problem_id: "MP095"
-
+group_id: G258
+problem_id: MP095
 data_issues:
-  # For each of the 7 kinds: present: true or false.
-  # If present is false, leave the other values as null.
   leaking_column:
     present: false
-    column: null           # the column that must not be used as a feature
+    column: null
   unit_mixup:
     present: true
-    column: "queue_minutes_yesterday"           # the column recorded in a different unit
-    group_value: "Hostel"      # the value of block whose rows are affected
-    factor: 60           # wrong value = right value x factor
+    column: queue_minutes_yesterday
+    group_value: Hostel
+    factor: 60
   sentinel_value:
     present: false
     column: null
-    value: null            # the special number typed instead of a blank
-    count: null            # how many rows have it
+    value: null
+    count: null
   duplicate_rows:
     present: true
-    count: 28            # number of EXTRA copies (rows you would delete)
+    count: 28
   stuck_sensor:
     present: true
-    column: "exam_days_left"
-    start_date: "2026-04-19"       # first date with the stuck value, YYYY-MM-DD
-    end_date: "2026-05-09"         # last date with the stuck value, YYYY-MM-DD
+    column: exam_days_left
+    start_date: '2026-04-19'
+    end_date: '2026-05-09'
   target_typos:
     present: true
-    count: 13            # rows whose target was typed 10 times too big
+    count: 13
   spelling_variants:
     present: false
     column: null
-    true_levels: null      # how many real categories there are after cleaning
-
+    true_levels: null
 tracking:
-  experiment_name: "canteen-rush-mp095"
-  best_run_id: "d691f0555d704be49e8a63500cd19efc"        # the MLflow run id of your v1 model
-  registered_model_name: "canteen_rush_plates_sold"
-  champion_version: null
-
+  experiment_name: canteen-rush-mp095
+  best_run_id: d691f0555d704be49e8a63500cd19efc
+  registered_model_name: canteen_rush_plates_sold
+  champion_version: 2
 monitoring:
-  psi:                     # cleaned train.csv vs later.csv, 10 bins
-    students_on_campus: null
-    menu_price_rs: null
-    temp_c: null
-    exam_days_left: null
-    special_dishes: null
-    queue_minutes_yesterday: null
-  most_drifted_feature: null
-  mae_by_group:            # v1 on later.csv, per value of block
-    'A-Block': null
-    'B-Block': null
-    'Hostel': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+  psi:
+    students_on_campus: 5.870118
+    menu_price_rs: 0.023641
+    temp_c: 0.044618
+    exam_days_left: 0.03897
+    special_dishes: 0.039909
+    queue_minutes_yesterday: 0.013937
+  most_drifted_feature: students_on_campus
+  mae_by_group:
+    A-Block: 20.3231
+    B-Block: 20.3854
+    Hostel: 110.4077
+  worst_served_group: Hostel
+  mae_v1_on_check: 67.8052
+  mae_v2_on_check: 48.2402
+  decision: promote
