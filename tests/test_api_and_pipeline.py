@@ -190,3 +190,4 @@ def test_cleaning_stuck_sensor():
     assert not np.isnan(df_clean.loc[df_clean["record_id"] == "R1", "exam_days_left"].iloc[0])
     assert np.isnan(df_clean.loc[df_clean["record_id"] == "R2", "exam_days_left"].iloc[0])
     assert not np.isnan(df_clean.loc[df_clean["record_id"] == "R3", "exam_days_left"].iloc[0])
+
