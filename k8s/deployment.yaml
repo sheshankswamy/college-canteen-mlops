@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mp095-api
+  labels:
+    app: mp095-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mp095-api
+  template:
+    metadata:
+      labels:
+        app: mp095-api
+    spec:
+      containers:
+        - name: mp095-api
+          image: mp095-api:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10

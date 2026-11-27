@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mp095-svc
+  labels:
+    app: mp095-api
+spec:
+  type: ClusterIP
+  selector:
+    app: mp095-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8000
