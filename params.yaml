@@ -1,0 +1,44 @@
+paths:
+  raw_train: "data/raw/train.csv"
+  raw_later: "data/raw/later.csv"
+  raw_holdout: "data/raw/holdout_features.csv"
+  model_path: "models/model.joblib"
+  predictions_path: "predictions/holdout_predictions.csv"
+  findings_path: "reports/findings.yaml"
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "canteen-rush-mp095"
+  registered_model_name: "canteen_rush_plates_sold"
+
+data:
+  target_col: "plates_sold"
+  numeric_features:
+    - "students_on_campus"
+    - "menu_price_rs"
+    - "temp_c"
+    - "exam_days_left"
+    - "special_dishes"
+    - "queue_minutes_yesterday"
+  categorical_features:
+    - "day_type"
+    - "block"
+  random_state: 42
+
+models:
+  rf_baseline:
+    type: "RandomForestRegressor"
+    n_estimators: 100
+    max_depth: 10
+  rf_deep:
+    type: "RandomForestRegressor"
+    n_estimators: 200
+    max_depth: 15
+  gbm:
+    type: "GradientBoostingRegressor"
+    n_estimators: 100
+    learning_rate: 0.05
+    max_depth: 4
+  ridge:
+    type: "Ridge"
+    alpha: 1.0
